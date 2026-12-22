@@ -50,18 +50,19 @@
 </template>
 
 <script setup lang="ts">
-import atlasImage from '@/assets/apps/atlas.jpg';
+// import atlasImage from '@/assets/apps/atlas.jpg';
 import notebooksImage from '@/assets/apps/notebooks.jpg';
 import neurosiftImage from '@/assets/apps/neurosift.jpg';
 
 // Apps built around DANDI that are hard to find from the archive itself.
 const APPS = [
-  {
-    name: 'DANDI Atlas',
-    description: 'Browse Dandisets by the brain regions they record from, on a 3D brain.',
-    url: 'https://atlas.dandiarchive.org',
-    image: atlasImage,
-  },
+  // TODO: Future - enable EMBER Atlas
+  // {
+  //   name: 'DANDI Atlas',
+  //   description: 'Browse Dandisets by the brain regions they record from, on a 3D brain.',
+  //   url: 'https://atlas.dandiarchive.org',
+  //   image: atlasImage,
+  // },
   {
     name: 'DANDI Notebooks',
     description: 'Example notebooks for analyzing Dandisets, ready to run in Colab.',
