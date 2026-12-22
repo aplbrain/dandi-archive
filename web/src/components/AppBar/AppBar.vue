@@ -104,9 +104,26 @@
 
     <v-spacer />
 
-    <div v-if="!insideIFrame">
+    <div
+      v-if="!insideIFrame"
+      class="d-flex align-center"
+    >
       <template v-if="loggedIn">
+        <!-- On phones a full-width label pushes the user menu out of the bar. -->
         <v-btn
+          v-if="isXsDisplay"
+          :disabled="!user?.approved"
+          :to="{ name: 'createDandiset' }"
+          class="mx-2"
+          color="primary"
+          variant="elevated"
+          size="small"
+          icon="mdi-plus"
+          aria-label="New Dandiset"
+          title="New Dandiset"
+        />
+        <v-btn
+          v-else
           :disabled="!user?.approved"
           :to="{ name: 'createDandiset' }"
           class="mx-3"
@@ -156,7 +173,7 @@ import {
   dandiRest,
   user,
 } from '@/rest';
-import { dandiAboutUrl, emberAboutUrl, emberDocumentationUrl } from '@/utils/constants';
+import { dandiAboutUrl, dandiDocumentationUrl, emberAboutUrl, emberDocumentationUrl } from '@/utils/constants';
 import UserMenu from '@/components/AppBar/UserMenu.vue';
 import logo from '@/assets/ember-logo.png';
 
@@ -169,6 +186,7 @@ interface NavigationItem {
 
 const display = useDisplay();
 const isMobile = computed(() => display.mobile.value);
+const isXsDisplay = computed(() => display.xs.value);
 
 const cookiesEnabled = computed(cookiesEnabledFunc);
 const loggedIn = computed(loggedInFunc);
@@ -212,6 +230,21 @@ const navItems: NavigationItem[] = [
     to: emberDocumentationUrl,
     external: true,
   },
+  {
+    text: 'DANDI Documentation',
+    to: dandiDocumentationUrl,
+    external: true,
+  },
+  // {
+  //   text: 'Stats',
+  //   to: dandiStatsUrl,
+  //   external: true,
+  // },
+  // {
+  //   text: 'Support',
+  //   to: dandiHelpUrl,
+  //   external: true,
+  // },
 ];
 
 function login() {
