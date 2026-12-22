@@ -14,7 +14,7 @@
         v-for="app in APPS"
         :key="app.name"
         cols="12"
-        md="4"
+        :md="APPS.length % 2 === 0 ? 6 : 4"
       >
         <v-card
           :href="app.url"
